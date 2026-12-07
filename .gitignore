@@ -1,0 +1,27 @@
+# 环境变量与密钥
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 前端构建产物与依赖（源码在 头条前端/，单独维护）
+node_modules/
+dist/
+.vite/
+
+# IDE / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+
+# 本地工具目录
+.workbuddy/

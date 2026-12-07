@@ -1,0 +1,29 @@
+[Unit]
+Description=Toutiao News API (FastAPI)
+After=network.target mysql.service redis-server.service
+Requires=mysql.service redis-server.service
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/toutiao/backend
+
+# 数据库密码等敏感信息只放这个文件，权限 600，不写进本文件
+EnvironmentFile=/etc/toutiao/toutiao.env
+Environment="PYTHONUNBUFFERED=1"
+
+# 2核2G 机器只开 1 个 worker，每多一个约多占 150MB
+ExecStart=/opt/toutiao/backend/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8001 --workers 1
+
+Restart=always
+RestartSec=3
+
+# 内存熔断：异常膨胀时自动重启，不会拖垮整台机器
+MemoryMax=500M
+
+# 基础加固
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

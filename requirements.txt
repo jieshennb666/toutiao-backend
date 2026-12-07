@@ -1,0 +1,16 @@
+fastapi==0.162.0
+# [standard] 带 watchfiles/httptools/websockets: --reload 才能用增量监听
+uvicorn[standard]==0.54.0
+# [asyncio] 会带上 greenlet: 异步会话(async_session)必需
+SQLAlchemy[asyncio]==2.1.6
+aiomysql==0.3.2
+PyMySQL==1.2.3
+# MySQL 8 默认 caching_sha2_password 认证需要，缺了启动直接报
+# RuntimeError: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods
+cryptography==50.0.2
+pydantic==2.14.2
+redis==8.1.0
+# passlib 1.7.4 的 bcrypt backend 会读 bcrypt.__about__.__version__，
+# 4.1+ 删了这个属性会抛 AttributeError，必须锁 4.0.x
+passlib==1.7.4
+bcrypt==4.0.1

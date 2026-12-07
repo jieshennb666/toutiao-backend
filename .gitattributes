@@ -1,0 +1,4 @@
+# 仓库内与检出统一用 LF。
+# 不加这条时，Windows 上检出后再提交可能把 deploy/*.sh 存成 CRLF，
+# 传到 Linux 会报 $'\r': command not found。
+* text=auto eol=lf
